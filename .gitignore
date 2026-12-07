@@ -1,0 +1,45 @@
+# ---------- Python (ControlSoftware) ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Environment / secrets
+.env
+.env.*
+
+# Logs and run output
+*.log
+logs/
+outputs/
+
+# ---------- CAD / fabrication (Design) ----------
+# Slicer output (regenerate from the STLs)
+*.gcode
+*.bgcode
+# Editor backup / lock files
+*.bak
+*.tmp
+~$*
+.~lock.*
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store

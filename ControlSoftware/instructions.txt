@@ -1,0 +1,21 @@
+install lerobot: https://huggingface.co/docs/lerobot/installation
+
+
+Adding the Linear motor (id 3) - Rotation (1) and Bending (2) are already set up
+---------------------------------------------------------------------------------
+1. Set COM port in catheterMotors.py (PORT) if it is not COM7.
+2. Put the Linear carriage near the MIDDLE of its travel (home = center of a +/-180 deg window).
+3. Run:  python setupCatheterMotors.py Linear
+   - When asked, unplug Rotation and Bending, plug in ONLY Linear, press Enter (it gets id 3).
+   - Plug all 3 back in, press Enter. "Motors found on bus" should list ids 1, 2 and 3.
+   - When asked, put Linear at its zero position, press Enter. Calibration is merged into
+     catheterCalibration.json; Rotation/Bending calibration is kept.
+4. Run:  python catheterGui.py, connect. Linear position should read ~0.
+5. Set Linear speed low (e.g. 100), Apply Speed. Jog with small targets (+10, -10) and check
+   direction. If it moves the wrong way, flip the sign of EXTERNAL_GEAR_RATIOS["Linear"].
+6. Convert to mm: Go to 0, then Go to 90, measure travel d (mm). Set
+   EXTERNAL_GEAR_RATIOS["Linear"] = d / 90 in catheterMotors.py, restart the GUI.
+   Linear limits/targets/gamepad speed are now in mm - set the GUI Linear limits to the safe range.
+7. Gamepad: right stick up/down = Linear. Test with a low Linear gamepad speed first.
+
+If all 3 motors are brand new: python setupCatheterMotors.py  (does all of them, one at a time)
